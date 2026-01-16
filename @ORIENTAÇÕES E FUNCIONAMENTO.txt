@@ -1,0 +1,95 @@
+================================================================================
+BUSCADOR DE LOJAS PAVEI TACTICAL & OUTDOOR
+Guia de Uso
+================================================================================
+
+O QUE VOCÊ TEM
+================================================================================
+
+✓ Busca por CEP com geolocalização automática
+✓ Cálculo de distância preciso (GPS)
+✓ Localização exata no Google Maps
+✓ Contato direto via WhatsApp (mensagem pré-pronta)
+✓ Discagem direta para telefone
+✓ Raio de busca ajustável (30-300 km)
+✓ Resultados ordenados por proximidade
+
+
+COMO FUNCIONA
+================================================================================
+
+1. Digite um CEP (ex: 88820-000)
+2. Ajuste o raio de busca (30-300 km)
+3. Clique em "Buscar"
+4. Veja as lojas mais próximas ordenadas por distância
+5. Clique em:
+   - 📍 ROTAS → Google Maps
+   - 💬 WHATSAPP → Conversa com mensagem pronta
+   - 📞 LIGAR → Telefone direto
+
+
+ARQUIVOS NECESSÁRIOS
+================================================================================
+
+Pasta: C:\buscador-lojas\
+
+├── index.html
+├── lojas.json
+└── fotos_hero\
+    ├── hero-buscador.jpg
+    └── Logo-Pavei.png
+
+
+INICIAR
+================================================================================
+
+1. Abra CMD na pasta C:\buscador-lojas\
+2. Digite: python -m http.server 8000
+3. Abra navegador: http://localhost:8000
+4. Clique em index.html
+
+
+DADOS DAS LOJAS (lojas.json)
+================================================================================
+
+Cada loja precisa ter:
+
+- nome: "Loja Criciúma"
+- endereco: "Rua Exemplo"
+- numero: "123"
+- bairro: "Centro"
+- cep: "88820-000"
+- cidade: "Criciúma"
+- estado: "SC"
+- ddd: "48"
+- telefone: "32251234"
+- latitude: -28.2745
+- longitude: -49.3892
+
+
+VALIDAR JSON
+================================================================================
+
+Se tiver erros, acesse: https://jsonlint.com/
+Cole o conteúdo do lojas.json e clique em "Validate JSON"
+
+
+PROBLEMAS COMUNS
+================================================================================
+
+❌ "Erro ao carregar dados"
+→ Verifique se lojas.json está na pasta raiz
+
+❌ "CEP não encontrado"
+→ Tente outro CEP válido
+
+❌ "Nenhuma loja encontrada"
+→ Aumente o raio de busca
+
+❌ Página não carrega
+→ Verifique se o servidor está rodando
+
+❌ Imagens não aparecem
+→ Verifique se pasta fotos_hero/ existe com os arquivos
+
+================================================================================

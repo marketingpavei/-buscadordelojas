@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encontre uma Loja Pavei Tactical</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a1a; color: #333; min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('fotos_hero/hero-buscador.jpg'); background-size: cover; background-position: center; padding: 80px 30px; border-radius: 12px; margin-bottom: 40px; text-align: center; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .hero-logo { width: 100px; height: 100px; margin-bottom: 20px; background: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 15px; }
+        .hero-logo img { width: 100%; height: 100%; object-fit: contain; }
+        .hero h1 { font-size: 42px; font-weight: 700; color: white; margin-bottom: 15px; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+        .hero p { font-size: 18px; color: rgba(255,255,255,0.9); text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+        .search-section { background: white; padding: 30px; border-radius: 12px; margin-bottom: 40px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .search-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .search-group { display: flex; flex-direction: column; }
+        .search-group label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: #2c3e50; margin-bottom: 10px; }
+        .search-group input { padding: 14px 16px; border: 2px solid #ecf0f1; border-radius: 8px; font-size: 14px; transition: all 0.3s; }
+        .search-group input:focus { outline: none; border-color: #27ae60; box-shadow: 0 0 0 3px rgba(39,174,96,0.1); }
+        .raio-container { display: flex; align-items: center; gap: 15px; }
+        .raio-container input[type="range"] { flex: 1; cursor: pointer; height: 6px; accent-color: #27ae60; }
+        .raio-value { min-width: 70px; text-align: right; font-weight: 600; color: #27ae60; font-size: 14px; }
+        .button-group { display: flex; gap: 12px; }
+        .btn { flex: 1; padding: 14px 24px; border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.3s; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, #27ae60 0%, #229954 100%); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(39,174,96,0.3); }
+        .btn-secondary { background: #ecf0f1; color: #2c3e50; border: 2px solid #bdc3c7; }
+        .btn-secondary:hover { background: #bdc3c7; color: white; }
+        .results-section { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .results-header { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #ecf0f1; }
+        .results-header h2 { font-size: 24px; font-weight: 700; color: #2c3e50; margin-bottom: 8px; }
+        .results-count { font-size: 14px; color: #7f8c8d; }
+        .results-count .highlight { color: #27ae60; font-weight: 600; }
+        .stores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        .store-card { background: #f8f9fa; border: 1px solid #ecf0f1; border-radius: 10px; padding: 24px; transition: all 0.3s; position: relative; overflow: hidden; }
+        .store-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(135deg, #27ae60 0%, #229954 100%); transform: scaleY(0); transform-origin: top; transition: transform 0.3s; }
+        .store-card:hover { box-shadow: 0 12px 30px rgba(0,0,0,0.15); transform: translateY(-4px); background: white; }
+        .store-card:hover::before { transform: scaleY(1); }
+        .store-header { margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-start; }
+        .store-name { font-size: 16px; font-weight: 700; color: #2c3e50; line-height: 1.3; flex: 1; }
+        .distance-badge { background: linear-gradient(135deg, #27ae60 0%, #229954 100%); color: white; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; text-align: center; min-width: 80px; box-shadow: 0 4px 12px rgba(39,174,96,0.3); }
+        .distance-value { font-size: 18px; display: block; }
+        .distance-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .store-info { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #ecf0f1; }
+        .info-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+        .info-icon { color: #27ae60; width: 18px; text-align: center; flex-shrink: 0; margin-top: 2px; }
+        .info-text { color: #555; line-height: 1.4; }
+        .info-label { font-weight: 600; color: #2c3e50; display: block; margin-bottom: 2px; }
+        .store-actions { display: flex; gap: 8px; }
+        .action-btn { flex: 1; padding: 10px 12px; border: 1px solid #ecf0f1; background: white; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; text-decoration: none; text-align: center; color: #2c3e50; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .action-btn:hover { background: #27ae60; border-color: #27ae60; color: white; }
+        .empty-state { text-align: center; padding: 80px 40px; color: #7f8c8d; }
+        .empty-state i { font-size: 64px; margin-bottom: 20px; opacity: 0.2; }
+        .empty-state h3 { font-size: 20px; margin-bottom: 10px; color: #2c3e50; }
+        .error-message { background: #fadbd8; color: #c0392b; padding: 16px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #c0392b; }
+        .loading { text-align: center; padding: 60px 40px; }
+        .spinner { border: 4px solid #ecf0f1; border-top: 4px solid #27ae60; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @media (max-width: 768px) { .search-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 24px; } .store-header { flex-direction: column; } .distance-badge { margin-top: 10px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-logo">
+                <img src="fotos_hero/Logo-Pavei.png" alt="Logo Pavei">
+            </div>
+            <h1>Encontre a loja parceira Pavei Tactical & Outdoor mais próxima de você</h1>
+            <p>Localize a unidade mais próxima e entre em contato</p>
+        </div>
+
+        <div class="search-section">
+            <div class="search-grid">
+                <div class="search-group">
+                    <label for="cepInput">📍 Digite seu CEP</label>
+                    <input type="text" id="cepInput" placeholder="88820-000" maxlength="9">
+                </div>
+                <div class="search-group">
+                    <label>📏 Raio de Busca</label>
+                    <div class="raio-container">
+                        <input type="range" id="raioRange" min="30" max="300" value="100">
+                        <span class="raio-value" id="raioValue">100 km</span>
+                    </div>
+                </div>
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="buscar()"><i class="fas fa-search"></i> Buscar</button>
+                <button class="btn btn-secondary" onclick="resetar()"><i class="fas fa-redo"></i> Limpar</button>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <div class="results-header">
+                <h2>Resultados</h2>
+                <p class="results-count" id="resultCount">Digite um CEP para começar</p>
+            </div>
+            <div id="resultsList">
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <h3>Nenhuma busca realizada</h3>
+                    <p>Digite um CEP para encontrar as lojas disponíveis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let lojas = [];
+
+        // Carregar JSON
+        fetch('lojas.json')
+            .then(r => r.json())
+            .then(data => {
+                lojas = data;
+                console.log('✅ Carregadas ' + lojas.length + ' lojas');
+            })
+            .catch(e => {
+                console.error('❌ Erro:', e);
+                document.getElementById('resultsList').innerHTML = '<div class="error-message">❌ Erro ao carregar dados</div>';
+            });
+
+        // Atualizar raio
+        document.getElementById('raioRange').addEventListener('input', function() {
+            document.getElementById('raioValue').textContent = this.value + ' km';
+        });
+
+        // Formatar CEP
+        document.getElementById('cepInput').addEventListener('input', function(e) {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5, 8);
+            e.target.value = v;
+        });
+
+        // Calcular distância (Haversine)
+        function distancia(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        // Obter coordenadas do CEP usando OpenStreetMap
+        async function obterCEP(cep) {
+            try {
+                const cepLimpo = cep.replace(/\D/g, '');
+
+                // Tentar com ViaCEP primeiro
+                let r = await fetch('https://viacep.com.br/ws/' + cepLimpo + '/json/');
+                let d = await r.json();
+
+                if (d.erro) throw new Error('CEP não encontrado');
+
+                // Se o ViaCEP não retornar coordenadas, usar Nominatim
+                let lat = parseFloat(d.latitude);
+                let lon = parseFloat(d.longitude);
+
+                if (isNaN(lat) || isNaN(lon)) {
+                    // Usar Nominatim do OpenStreetMap
+                    const query = d.localidade + ', ' + d.uf + ', Brasil';
+                    r = await fetch('https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(query) + '&format=json');
+                    const results = await r.json();
+
+                    if (results.length === 0) throw new Error('Localização não encontrada');
+
+                    lat = parseFloat(results[0].lat);
+                    lon = parseFloat(results[0].lon);
+                }
+
+                return { lat: lat, lon: lon, cidade: d.localidade, estado: d.uf };
+            } catch (e) {
+                throw new Error('CEP inválido ou não encontrado');
+            }
+        }
+
+        // Buscar
+        async function buscar() {
+            const cep = document.getElementById('cepInput').value.trim();
+            const raio = parseInt(document.getElementById('raioRange').value);
+
+            if (!cep) {
+                document.getElementById('resultsList').innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><h3>Digite um CEP</h3></div>';
+                return;
+            }
+
+            document.getElementById('resultsList').innerHTML = '<div class="loading"><div class="spinner"></div><p>Buscando lojas próximas...</p></div>';
+
+            try {
+                const coord = await obterCEP(cep);
+
+                console.log('📍 CEP: ' + cep);
+                console.log('Latitude: ' + coord.lat);
+                console.log('Longitude: ' + coord.lon);
+
+                let resultado = lojas
+                    .filter(l => l.latitude && l.longitude && !isNaN(l.latitude) && !isNaN(l.longitude))
+                    .map(l => ({ 
+                        ...l, 
+                        dist: distancia(coord.lat, coord.lon, l.latitude, l.longitude) 
+                    }))
+                    .filter(l => l.dist <= raio)
+                    .sort((a, b) => a.dist - b.dist);
+
+                if (resultado.length === 0) {
+                    document.getElementById('resultsList').innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><h3>Nenhuma loja encontrada</h3><p>Não há lojas dentro de ' + raio + 'km do CEP ' + cep + '</p></div>';
+                    document.getElementById('resultCount').innerHTML = '0 lojas encontradas';
+                    return;
+                }
+
+                renderizar(resultado, raio);
+                document.getElementById('resultCount').innerHTML = '<span class="highlight">' + resultado.length + '</span> loja(s) encontrada(s) dentro de <span class="highlight">' + raio + 'km</span>';
+            } catch (e) {
+                document.getElementById('resultsList').innerHTML = '<div class="error-message">❌ ' + e.message + '</div>';
+            }
+        }
+
+        // Renderizar
+        function renderizar(lojas, raio) {
+            const html = lojas.map((l, idx) => {
+                const whatsapp = l.telefone.replace(/\D/g,'');
+                const mapsUrl = 'https://www.google.com/maps/search/' + encodeURIComponent(l.latitude + ',' + l.longitude) + '/@' + l.latitude + ',' + l.longitude + ',15z';
+                const waUrl = whatsapp && l.ddd ? 'https://wa.me/55' + l.ddd + whatsapp + '?text=Olá! A Pavei Tactical%26Outdoor me indicou você para buscar o que preciso. Poderia me ajudar?' : null;
+                const telUrl = l.ddd && whatsapp ? 'tel:+55' + l.ddd + whatsapp : null;
+
+                return `
+                    <div class="store-card">
+                        <div class="store-header">
+                            <div class="store-name">${l.nome}</div>
+                            <div class="distance-badge">
+                                <span class="distance-value">${l.dist.toFixed(1)}</span>
+                                <span class="distance-label">km</span>
+                            </div>
+                        </div>
+                        <div class="store-info">
+                            <div class="info-item"><div class="info-icon">📍</div><div class="info-text"><span class="info-label">${l.endereco}, ${l.numero}</span>${l.bairro} - ${l.cep}</div></div>
+                            <div class="info-item"><div class="info-icon">🏙️</div><div class="info-text"><span class="info-label">${l.cidade}, ${l.estado}</span></div></div>
+                            <div class="info-item"><div class="info-icon">📞</div><div class="info-text"><span class="info-label">(${l.ddd}) ${l.telefone}</span></div></div>
+                        </div>
+                        <div class="store-actions">
+                            <a href="${mapsUrl}" target="_blank" class="action-btn"><i class="fas fa-directions"></i> Rotas</a>
+                            ${waUrl ? '<a href="' + waUrl + '" target="_blank" class="action-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>' : ''}
+                            ${telUrl ? '<a href="' + telUrl + '" class="action-btn"><i class="fas fa-phone"></i> Ligar</a>' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('resultsList').innerHTML = '<div class="stores-grid">' + html + '</div>';
+        }
+
+        // Resetar
+        function resetar() {
+            document.getElementById('cepInput').value = '';
+            document.getElementById('raioRange').value = 100;
+            document.getElementById('raioValue').textContent = '100 km';
+            document.getElementById('resultsList').innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><h3>Nenhuma busca realizada</h3><p>Digite um CEP para encontrar as lojas disponíveis</p></div>';
+            document.getElementById('resultCount').innerHTML = 'Digite um CEP para começar';
+        }
+    </script>
+</body>
+</html>
